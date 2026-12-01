@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>markflow — Sign up</title>
+
+        <link rel="stylesheet" href="./css/base.css" />
+        <link rel="stylesheet" href="./css/auth.css" />
+    </head>
+
+    <body>
+        <main id="auth-container" class="auth-container">
+            <header id="auth-header" class="auth-header">
+                <h1 class="app-title">markflow</h1>
+                <p class="auth-description">Create an account to save and manage documents.</p>
+            </header>
+
+            <section id="signup-section" class="auth-section">
+                <h2>Create account</h2>
+
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-input"
+                            placeholder="alex"
+                            autocomplete="username"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="At least 8 characters"
+                            autocomplete="new-password"
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" id="signup-button" class="auth-button">
+                        Create account
+                    </button>
+                </form>
+
+                <p id="signup-status" class="form-status" role="status" aria-live="polite"></p>
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="./login.html" id="login-link">Log in</a>
+                </p>
+            </section>
+        </main>
+
+        <script src="./js/signup.js"></script>
+    </body>
+</html>

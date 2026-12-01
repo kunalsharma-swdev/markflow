@@ -1,0 +1,312 @@
+/* ==========================================================================
+   markflow — Main Workspace Layout
+   ========================================================================== */
+
+.app {
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Shared Panel Surface --------------------------------------------------- */
+.app-header,
+.editor-section,
+.preview-section,
+.documents-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+/* Top Bar (100% width) --------------------------------------------------- */
+.app-header {
+    grid-column: 1 / -1;
+    padding: 18px 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.app-header .app-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.app-description {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+/* Section Headers -------------------------------------------------------- */
+.section-title {
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Left 50%: Markdown Editor ---------------------------------------------- */
+.editor-section {
+    grid-column: 1;
+    min-width: 0;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.markdown-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#text-input-container {
+    flex: 1;
+}
+
+.markdown-input {
+    flex: 1;
+    min-height: 440px;
+    resize: vertical;
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+/* File Upload Input */
+.markdown-file-input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    background: var(--bg-well);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.markdown-file-input:hover {
+    border-color: #57524a;
+}
+
+.markdown-file-input::file-selector-button {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    margin-right: 14px;
+    cursor: pointer;
+}
+
+.markdown-file-input::file-selector-button:hover {
+    background: #2e2b27;
+}
+
+/* Editor Action Row */
+.editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.render-button {
+    color: var(--accent-ink);
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.render-button:hover:not(:disabled) {
+    background: var(--accent-primary-hover);
+    border-color: var(--accent-primary-hover);
+}
+
+.clear-button {
+    background: transparent;
+    border-color: var(--border-subtle);
+    color: var(--text-secondary);
+    margin-left: auto;
+}
+
+.clear-button:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--bg-surface-alt);
+}
+
+/* Right 50%: Markdown Render / Preview ----------------------------------- */
+.preview-section {
+    grid-column: 2;
+    min-width: 0;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.preview-header .section-title {
+    width: 100%;
+}
+
+.preview-container {
+    flex: 1;
+    min-height: 540px;
+    display: flex;
+    background: var(--bg-well);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.preview-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 540px;
+    border: none;
+    background: transparent;
+}
+
+/* Bottom 100%: Saved Documents ------------------------------------------- */
+.documents-section {
+    grid-column: 1 / -1;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.documents-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.documents-header .section-title {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.documents-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.document-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.document-item:last-child {
+    border-bottom: none;
+}
+
+.document-item:hover {
+    background: var(--bg-surface-alt);
+}
+
+.document-title {
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.document-meta {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.document-open-button,
+.document-delete-button {
+    padding: 7px 14px;
+    font-size: 0.9375rem;
+}
+
+.document-delete-button {
+    color: var(--danger-text);
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+}
+
+.document-delete-button:hover:not(:disabled) {
+    background: var(--danger-bg-hover);
+    border-color: #8a4040;
+}
+
+/* Responsive Stack ------------------------------------------------------- */
+@media (max-width: 960px) {
+    .app {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .editor-section,
+    .preview-section,
+    .documents-section {
+        grid-column: 1;
+    }
+
+    .markdown-input {
+        min-height: 320px;
+    }
+
+    .preview-container,
+    .preview-frame {
+        min-height: 400px;
+    }
+
+    .document-item {
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .document-meta {
+        grid-column: 1 / -1;
+        order: 2;
+    }
+}
